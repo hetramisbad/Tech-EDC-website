@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright, Page, BrowserContext
 
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 from qa_config import (  # noqa: E402
-    ROUTES, FORM_ROUTES, EXPECT_NAV, PLACEHOLDER_PREFIXES, CLUB_EMAIL, PROGRAM_CARDS,
+    CHROME, ROUTES, FORM_ROUTES, EXPECT_NAV, PLACEHOLDER_PREFIXES, CLUB_EMAIL, PROGRAM_CARDS,
 )
 
 ap = argparse.ArgumentParser()
@@ -741,7 +741,7 @@ def main():
         print(f"Server not reachable at {BASE}. Run: python3 -m http.server 4173 -d out", file=sys.stderr)
         sys.exit(2)
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         for name, fn in GROUPS:
             if not want(name):
                 continue

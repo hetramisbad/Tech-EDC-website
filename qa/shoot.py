@@ -23,6 +23,9 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, os.path.dirname(__file__))
+from qa_config import CHROME  # noqa: E402
+
 PREP_JS = """async (full) => {
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const H = () => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
@@ -69,7 +72,7 @@ def main():
 
     errors = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         ctx = b.new_context(viewport={"width": a.width, "height": a.height},
                             reduced_motion="reduce" if a.reduced_motion else "no-preference")
         pg = ctx.new_page()

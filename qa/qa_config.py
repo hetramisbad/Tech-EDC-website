@@ -47,3 +47,12 @@ SHOT_ROUTES = {
     "404": "/404.html",
     "styleguide": "/styleguide/",
 }
+
+# Headless Chrome: the first of these that exists (Linux CI box, then macOS).
+import os as _os
+
+CHROME_CANDIDATES = (
+    "/usr/bin/google-chrome",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+)
+CHROME = next((p for p in CHROME_CANDIDATES if _os.path.exists(p)), CHROME_CANDIDATES[0])

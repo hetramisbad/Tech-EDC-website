@@ -16,7 +16,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(__file__))
-from qa_config import ROUTES  # noqa: E402
+from qa_config import CHROME, ROUTES  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="http://localhost:4173")
@@ -54,7 +54,7 @@ def box_of(pg, sel):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
 
     # ---------------- B3: hero + community illustrations at all widths
     for w in (1440, 1080, 768, 390, 360):

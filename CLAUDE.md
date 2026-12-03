@@ -7,7 +7,7 @@
 - `npm run build`: static export to `out/`. Must pass with zero errors before you hand off.
 - `npm run lint`
 - Serve the build: `python3 -m http.server 4173 -d out` (run in background), then open `http://localhost:4173/`.
-- Screenshots: `python3 -I qa/shoot.py <url-path> <name> [--width 1440] [--full]`. Output goes to `qa/screenshots/` (gitignored). Headless Chrome is at `/usr/bin/google-chrome`; Python Playwright is installed.
+- Screenshots: `python3 -I qa/shoot.py <url-path> <name> [--width 1440] [--full]`. Output goes to `qa/screenshots/` (gitignored). QA scripts use the first Chrome found in `qa/qa_config.py` `CHROME_CANDIDATES` (Linux `/usr/bin/google-chrome`, then macOS `/Applications/Google Chrome.app`). Needs Python Playwright importable under `python3 -I` (system site-packages, not `--user`).
 - The workspace cannot reach external websites from the shell or from Chrome (only npm/pip). Use the WebFetch tool to read live pages. The Tech@NYU layout reference is served locally: `python3 -m http.server 4174 -d reference/Tech-at-NYU` → `http://localhost:4174/`.
 
 ## File ownership (edit only what you own)

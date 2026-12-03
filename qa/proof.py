@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(__file__))
 from shoot import PREP_JS  # noqa: E402
-from qa_config import SHOT_ROUTES  # noqa: E402
+from qa_config import CHROME, SHOT_ROUTES  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="http://localhost:4173")
@@ -288,7 +288,7 @@ def mid_widths(browser):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
     for name, fn in (("full", full_pages), ("states", states), ("mid", mid_widths), ("compare", compare)):
         if not ONLY or name in ONLY:
             fn(browser)
