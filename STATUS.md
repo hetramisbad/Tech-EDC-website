@@ -1,5 +1,7 @@
 # Status
 
+> Historical log of the original multi-agent build. For the current state see `docs/HANDOFF.md`.
+
 Each agent keeps its own section current: Done / In progress / Blocked. Requests for other owners go under Requests.
 
 ## Lead

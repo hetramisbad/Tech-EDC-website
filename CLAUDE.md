@@ -1,6 +1,6 @@
 # Tech@EDC website: rules for agents
 
-Read `docs/MASTER_PLAN.md` fully before writing code. It is the contract. Also read `AGENTS.md`: this is Next.js 16, check `node_modules/next/dist/docs/` before using an API you are unsure of.
+**Start with `docs/HANDOFF.md`** (current state and Mark's decisions; it overrides older notes). Then read `docs/MASTER_PLAN.md` for the original scope. It is the contract. Also read `AGENTS.md`: this is Next.js 16, check `node_modules/next/dist/docs/` before using an API you are unsure of.
 
 ## Commands
 
