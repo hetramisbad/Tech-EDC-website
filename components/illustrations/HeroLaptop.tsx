@@ -89,11 +89,15 @@ export function HeroLaptop({ className }: { className?: string }) {
     reduce.addEventListener("change", schedule);
     const ro = new ResizeObserver(onResize);
     ro.observe(el);
+    // The hero's fade-down entrance shifts the box while it runs: measure again once it lands.
+    const entrance = el.closest(".fade-down");
+    entrance?.addEventListener("animationend", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", onResize);
       reduce.removeEventListener("change", schedule);
       ro.disconnect();
+      entrance?.removeEventListener("animationend", schedule);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

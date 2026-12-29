@@ -113,6 +113,7 @@
   --duration-base: 200ms;
   --duration-slow: 360ms;
   --duration-reveal: 700ms;
+  --duration-enter: 600ms; /* fade-down: navbar and hero on page load */
   --marquee-duration: 60s;
   --columns-duration: 70s; /* PhotoColumns: one full vertical loop */
 
@@ -657,6 +658,19 @@ html[data-accent="none"],
     transform var(--duration-reveal) var(--ease-out);
 }
 
+/* Fade-down entrance (navbar, hero) on page load. Plain CSS, so it starts with the
+   first paint instead of waiting for JS. Stagger with [--fade-delay:100ms].
+   Fill is "backwards" only: no transform is left on the element afterwards. */
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.fade-down {
+  animation: fade-down var(--duration-enter) var(--ease-out) var(--fade-delay, 0ms) backwards;
+}
+
 /* Mobile nav sheet */
 .nav-sheet {
   opacity: 0;
@@ -787,6 +801,9 @@ html[data-accent="none"],
   .photo-col-track {
     animation: none !important;
     transform: none !important;
+  }
+  .fade-down {
+    animation: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;

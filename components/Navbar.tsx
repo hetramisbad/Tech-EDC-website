@@ -156,7 +156,7 @@ export function Navbar() {
   const shortcut = (label: string) => NAV_SHORTCUTS[label]?.toUpperCase();
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="fade-down sticky top-0 z-50">
       <nav
         ref={navRef}
         aria-label="Main"
