@@ -15,7 +15,7 @@ export const homeCopy = {
     cta: "Learn more",
   },
   buildathon: {
-    lead: "One weekend. One idea. We call it the",
+    lead: "the",
     cta: "Sign up",
     more: "See the schedule",
   },
