@@ -22,15 +22,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090a",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
-/*
-  Accent switch for comparing the site with and without Triton blue.
-  `?accent=none` sets <html data-accent="none"> and remembers it;
-  `?accent=blue` clears it. Runs before paint, so there is no flash.
-*/
 /*
   Keyboard focus scrolls instantly: CSS smooth scrolling also animates the
   scroll that brings a newly focused element into view, which lags behind
@@ -40,8 +35,6 @@ export const viewport: Viewport = {
 */
 const focusScrollScript = `(function(){var d=document.documentElement;document.addEventListener("keydown",function(e){if(e.key==="Tab")d.style.scrollBehavior="auto"},true);document.addEventListener("pointerdown",function(){d.style.scrollBehavior=""},true)})()`;
 
-const accentScript = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get("accent"),k="tech-edc-accent";if(q==="none"||q==="blue"){localStorage.setItem(k,q)}var v=q||localStorage.getItem(k);if(v==="none"){d.setAttribute("data-accent","none")}}catch(e){}})()`;
-
 /*
   Landmarks: this layout renders <Navbar/> (header), <main id="content"> and
   <Footer/>. Pages must NOT render their own <main>; return sections/fragments.
@@ -50,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: accentScript }} />
         <script dangerouslySetInnerHTML={{ __html: focusScrollScript }} />
         {/* BDO Grotesk (variable, SIL OFL) is self-hosted; @font-face lives in globals.css. */}
         <link rel="preload" href="/fonts/BDOGrotesk-VF.woff2" as="font" type="font/woff2" crossOrigin="" />

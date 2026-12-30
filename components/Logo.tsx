@@ -2,13 +2,13 @@ import clsx from "clsx";
 import { site } from "@/content/site";
 
 export type LogoProps = {
-  /** Wordmark font size in px. Default 22. */
+  /** Wordmark font size in px. Default 20. */
   size?: number;
   className?: string;
 };
 
 /**
- * Power-button glyph drawn to stand in for the "@" in the wordmark.
+ * The club's power-button mark.
  * Sized in em so it scales with the surrounding text; the ring spans roughly
  * the cap height plus a little, like an "@", and the stroke matches a bold
  * weight. Single color (currentColor).
@@ -38,7 +38,7 @@ export function PowerAt({ className, title }: { className?: string; title?: stri
   );
 }
 
-/** @deprecated The tile mark was removed (Mark, 15 Nov). Kept as an alias of `PowerAt` for old imports. */
+/** The power mark on its own. */
 export function LogoMark({ size = 24, title, className }: { size?: number; title?: string; className?: string }) {
   return (
     <span style={{ fontSize: size }} className="inline-flex leading-none">
@@ -47,25 +47,12 @@ export function LogoMark({ size = 24, title, className }: { size?: number; title
   );
 }
 
-/**
- * Tech@EDC wordmark, Tech@NYU style: lowercase "tech@edc" in Satoshi Medium
- * (--font-wordmark; falls back to bold BDO Grotesk until Satoshi is available),
- * with the "@" drawn as a power-button glyph. The whole mark is one accessible
- * name ("Tech@EDC"); the parts are hidden from assistive tech.
- */
-export function Logo({ size = 22, className }: LogoProps) {
+/** Site logo: the power mark, then the club name. One accessible name ("Tech@EDC"). */
+export function Logo({ size = 20, className }: LogoProps) {
   return (
-    <span
-      role="img"
-      aria-label={site.name}
-      // top: baseline-align the wordmark with the nav link text, as Tech@NYU does
-      // (their wordmark letters sit on the same baseline as "[T] Team"; measured).
-      className={clsx("relative top-[-0.132em] inline-flex items-baseline font-medium leading-none tracking-[-0.03em] text-fg", className)}
-      style={{ fontSize: size, fontFamily: "var(--font-wordmark)" }}
-    >
-      <span aria-hidden="true">tech</span>
-      <PowerAt className="mr-[0.052em] ml-[0.063em] translate-x-[-0.005em]" />
-      <span aria-hidden="true">edc</span>
+    <span role="img" aria-label={site.name} className={clsx("inline-flex items-center gap-2.5 leading-none font-semibold text-fg", className)} style={{ fontSize: size }}>
+      <LogoMark size={size * 1.7} className="text-accent-brand" />
+      <span aria-hidden="true">{site.name}</span>
     </span>
   );
 }

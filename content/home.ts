@@ -1,45 +1,28 @@
-// Home page copy. Edit freely; layout lives in app/_home/.
+// Home page copy. Layout lives in app/page.tsx and app/_home/.
 // URLs come from content/site.ts; nothing in this file is an external link.
-
-export type HomePhoto = { src: string; alt: string };
 
 export const homeCopy = {
   hero: {
-    // The display headline is `site.tagline` (content/site.ts).
-    subhead: "The technology club at Edmonds College, where curious people turn ideas into things that work.",
-    primaryCta: "Join Discord",
-    /**
-     * Event photo shown in the hero frame, e.g. { src: "/events/kickoff.jpg", alt: "Members at the fall kickoff" }
-     * (put the file in public/events/). null = the IsoHero workbench illustration.
-     */
-    photo: null as HomePhoto | null,
-  },
-  community: {
-    title: "Community",
-    intro:
-      "Tech@EDC is for Edmonds College students in every major: programmers, designers, artists, and anyone who wonders how things work. Come to a workshop, join a team, and leave having built something with friends.",
+    subhead: "Power on. Make something real.",
+    body: "We're the technology club at Edmonds College. Students from every major team up here to learn by building: apps, hardware, games, and whatever else you've been meaning to try.",
+    primaryCta: "Join our mailing list",
+    secondaryCta: "Reach out",
   },
   programs: {
-    title: "Programs",
-    intro: "Application-based programs each quarter to sharpen your skills, ship real work, and find your people.",
+    // Rendered as: From [idea] to <Demo/>
+    title: { from: "From", idea: "Idea", to: "to", demo: "Demo" },
+    intro: "Three ways to get involved each quarter. You don't need experience for any of them.",
     cta: "Learn more",
   },
-  events: {
-    title: "Events",
-    intro: [
-      "Hands-on workshops, speaker nights, project demos, and a weekend Buildathon, all open to every Edmonds College student.",
-      "No experience needed. Come on your own, and leave with people to build with.",
-    ],
-    cta: "See upcoming events",
-    galleryLabel: "Past events (photos coming soon)",
-    captions: ["Workshop night", "Project demos", "Buildathon", "Speaker night", "Study session", "Showcase"],
+  buildathon: {
+    lead: "One weekend. One idea. We call it the",
+    cta: "Sign up",
+    more: "See the schedule",
   },
-  faq: {
-    title: "FAQ",
-    stillPrompt: "Still have questions? Say hello.",
+  join: {
+    title: "Join Us!",
   },
-  connect: {
-    title: "Connect",
-    intro: "Announcements, photos, and project updates.",
+  newsletter: {
+    title: "Get the newsletter",
   },
 } as const;

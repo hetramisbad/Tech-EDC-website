@@ -48,15 +48,12 @@ export const buildathonCopy = {
 } as const;
 
 export const teamCopy = {
-  title: "Team",
+  title: "Leadership",
   intro: "The students who plan the programs, run the events, and keep the Discord lively.",
-  jumpLabel: "Jump to a team",
-  empty: {
-    title: "Roster coming soon",
-    body: "Officer profiles will appear here once this year's team is set. Want to help run workshops, events, or the Buildathon? Say hi on Discord and tell us what you would like to work on.",
-    cta: "Join Discord",
-    email: "Email us",
-  },
+  chartLabel: "Leadership chart",
+  tba: "Name TBA",
+  /** Shown while content/team.ts still has open seats. */
+  note: "This year's roster is on the way. The roles below are placeholders.",
 } as const;
 
 export const blogCopy = {
@@ -81,4 +78,27 @@ export const notFoundCopy = {
   body: "The page you are looking for does not exist or has moved.",
   home: "Back to home",
   blog: "Read the blog",
+} as const;
+
+export const footerCopy = {
+  credit: "Built by students at Edmonds College",
+  about: "Tech@EDC is the technology club at Edmonds College in Lynnwood, Washington.",
+} as const;
+
+/** /sponsors. No amounts, tiers or company names until officers agree on them. */
+export const sponsorsCopy = {
+  title: "Sponsors",
+  lead: "Want to support student builders at Edmonds College? Write to us at",
+  thanks: "Be our first sponsor",
+  thanksBody: "We are just getting started, and early support goes a long way. Your logo could be here.",
+  slot: "Your logo",
+  uses: {
+    title: "What your support pays for",
+    items: [
+      { title: "Buildathon", body: "Meals, supplies and prizes for a weekend of building." },
+      { title: "Projects", body: "Hosting, parts and tools that Build Cohort teams need to finish." },
+      { title: "Workshops", body: "Materials and snacks for sessions open to every student." },
+    ],
+  },
+  cta: "Email us about sponsoring",
 } as const;

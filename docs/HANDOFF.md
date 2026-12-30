@@ -1,3 +1,23 @@
+# Branch `scottylabs-style` (read this first)
+
+A second version of the site. Page structure follows **scottylabs.org** closely, minus its
+photo carousels (no photos yet); copy, artwork, logo and code are our own. `main` still has the
+dark Tech@NYU-style site. Where this section and the rest of the file disagree, this section wins.
+
+- **Look:** white, near-black type, Edmonds blue to teal to green gradient (`--brand-gradient`).
+  The teal and green are our picks, not official college colors. BDO Grotesk everywhere; the
+  Satoshi file is not needed on this branch.
+- **Home:** hero (`app/_home/Hero.tsx`, `HeroArt.tsx`), programs in tabs (`ProgramTabs.tsx`),
+  Buildathon band, Join Us with sessions and a week calendar (`WeekCalendar.tsx`), newsletter.
+- **Pages:** Team (leadership chart), Sponsors, Blog, program pages, Buildathon.
+- **Removed here:** laptop hero, community, photo columns, FAQ, connect box, `/styleguide/`,
+  keyboard shortcuts, pixel dissolves.
+- **Placeholders:** `content/meetings.ts` (days, rooms, events), `content/team.ts` (roles and
+  names), plus the links and email in `content/site.ts`.
+- **QA:** `qa/` still tests the `main` design and has not been adapted, so `qa/e2e.py` will fail here.
+
+---
+
 # Handoff: current state (read this first)
 
 Tech@EDC = the technology club at Edmonds College. Owner: Mark. This site is a

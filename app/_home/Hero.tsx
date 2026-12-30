@@ -1,50 +1,54 @@
-import { Button, Container, HeroLaptop } from "@/components";
+import { Button, Container, SmartLink } from "@/components";
 import { site } from "@/content/site";
 import { homeCopy } from "@/content/home";
+import { HeroArt } from "./HeroArt";
 
-/**
- * Centered hero (Tech@NYU layout): display headline, one-line subhead, the
- * hero visual, then a single Join Discord button. Sits on the page grid.
- * Visual: the `HeroLaptop` (sized like Tech@NYU's hero TV) by default; a real club photo in a
- * frame once `homeCopy.hero.photo` is set. No video and no fake UI.
- * Sized so headline + art + button fit a 1440 x 900 first view.
- */
+/** Name with drawn type guides, one line, a short paragraph, two buttons, then the drawing. */
 export function Hero() {
   const copy = homeCopy.hero;
   return (
-    <section
-      aria-labelledby="hero-title"
-      // Viewport-locked like Tech@NYU: headline, art and button fill exactly the
-      // visible screen below the sticky navbar. The art flexes to absorb the rest.
-      className="flex h-[calc(100svh-var(--nav-height))] min-h-140 flex-col py-10 sm:py-12"
-    >
-      <Container className="flex min-h-0 flex-1 flex-col">
-        <div className="flex min-h-0 flex-1 flex-col items-center text-center">
-          <h1 id="hero-title" className="fade-down text-display text-fg">
-            {site.tagline}
+    <section aria-labelledby="hero-title" className="overflow-hidden">
+      <Container className="pt-6 sm:pt-4">
+        <div className="fade-down relative w-fit pt-20">
+          {/* Spec label pointing at the name, like an inspector in a design tool. */}
+          <p
+            aria-hidden
+            className="absolute top-0 left-[34%] rounded-sm border border-border bg-bg px-3 py-1.5 font-mono text-xs leading-snug whitespace-nowrap text-fg-subtle after:absolute after:-bottom-[5px] after:left-1/2 after:size-2 after:rotate-45 after:border-r after:border-b after:border-border after:bg-bg"
+          >
+            font-family: BDO Grotesk;
+            <br />
+            font-weight: 700;
+          </p>
+          <span aria-hidden className="absolute top-20 -left-[100vw] h-px w-[200vw] bg-border" />
+          <span aria-hidden className="absolute bottom-0 -left-[100vw] h-px w-[200vw] bg-border" />
+          <span aria-hidden className="absolute top-0 -bottom-4 left-0 w-px bg-border sm:-bottom-52" />
+          <span aria-hidden className="absolute top-0 -bottom-4 right-0 w-px bg-border sm:-bottom-24" />
+          <h1 id="hero-title" className="relative text-display text-fg">
+            {site.name}
           </h1>
-          <p className="fade-down mt-5 max-w-240 [--fade-delay:100ms] text-lg text-fg sm:text-lead">{copy.subhead}</p>
-
-          {copy.photo ? (
-            <figure className="fade-down mt-8 [--fade-delay:200ms] flex min-h-0 w-full flex-1 justify-center sm:mt-10">
-              <div className="relative aspect-4/3 h-full max-w-full overflow-hidden rounded-panel border border-border-strong bg-surface-raised">
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
-                <img src={copy.photo.src} alt={copy.photo.alt} className="size-full object-cover" />
-              </div>
-            </figure>
-          ) : (
-            <div aria-hidden className="fade-down mt-8 [--fade-delay:200ms] flex min-h-0 w-full flex-1 items-center justify-center sm:mt-10">
-              <HeroLaptop className="h-full max-h-125 w-full" />
-            </div>
-          )}
-
-          <div className="fade-down mt-8 w-full shrink-0 [--fade-delay:300ms] sm:mt-10 sm:w-auto">
-            <Button href={site.links.discord} size="lg" iconLeft="discord" className="w-full sm:w-auto">
-              {copy.primaryCta}
-            </Button>
-          </div>
+        </div>
+        <p className="fade-down relative mt-6 w-fit bg-bg pr-3 text-2xl font-bold text-fg [--fade-delay:100ms] sm:text-lead-lg">{copy.subhead}</p>
+        <p className="fade-down relative mt-3 max-w-prose bg-bg text-lg text-fg-muted [--fade-delay:200ms] sm:text-lead">{copy.body}</p>
+        <div className="fade-down relative mt-9 flex flex-col gap-3 [--fade-delay:300ms] sm:flex-row sm:gap-5">
+          <Button href="/#newsletter" size="lg">
+            {copy.primaryCta}
+          </Button>
+          <Button href={`mailto:${site.email}`} size="lg" variant="secondary">
+            {copy.secondaryCta}
+          </Button>
         </div>
       </Container>
+      <HeroArt className="mt-8 h-72 w-full sm:h-96 lg:h-[clamp(380px,36vw,560px)]" />
+      {site.announcement.text && (
+        <Container className="mt-8">
+          <SmartLink
+            href={site.announcement.href}
+            className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong px-6 py-2.5 text-base font-medium text-fg transition-colors duration-150 hover:border-accent hover:bg-accent-soft"
+          >
+            {site.announcement.text}
+          </SmartLink>
+        </Container>
+      )}
     </section>
   );
 }

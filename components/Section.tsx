@@ -31,7 +31,7 @@ export type SectionProps = {
   bleed?: ReactNode;
   /**
    * Background. "grid" (default) = transparent, the page's grid + gradient
-   * shows through. "plain" = opaque near-black band with grain and no grid,
+   * shows through. "plain" = opaque near-black band with  and no grid,
    * like Tech@NYU's sections below the hero.
    */
   surface?: "grid" | "plain";

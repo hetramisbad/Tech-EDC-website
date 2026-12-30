@@ -1,25 +1,16 @@
 @import "tailwindcss";
 
 /* =============================================================================
-   Tech@EDC design system, v2 (15 Nov 2026)
-   Tech@NYU is the main reference (layout, mono UI text, square corners, grid
-   background, isometric line art); measurements only, nothing copied.
-   Owner: Design agent.
+   Tech@EDC design system, light version (branch scottylabs-style)
+   White page, near-black type, Edmonds blue to green as the one gradient.
+   Page structure follows scottylabs.org; copy, artwork and code are our own.
 
-   Rules for everyone:
-   - Use the Tailwind utilities generated from the @theme blocks below
-     (bg-bg, bg-surface, text-fg, text-fg-muted, border-border, rounded-card,
-     text-h2, max-w-page, font-mono, ...). Tailwind's default color palette and
-     font-size scale are switched OFF on purpose: `text-zinc-400` or `text-3xl`
-     compile to nothing.
-   - Type: BDO Grotesk for headings and body (font-sans, the default).
-     Geist Mono (font-mono) for UI text: navbar, buttons, labels, form labels,
-     key hints, meta.
-   - No vibe-coded devices: no status dots, glows, radial blooms, gradient
-     borders, purple, emoji, or cards nested in cards.
-   - Accent (Triton blue) is for focus rings and link hover only.
-     Compare with / without blue: `?accent=none` on any page (persists;
-     `?accent=blue` restores), or `data-accent="none"` on any element.
+   - Use the Tailwind utilities generated from the @theme blocks below. Tailwind's
+     default color palette and font-size scale are switched OFF on purpose.
+   - Type: BDO Grotesk (font-sans). Geist Mono (font-mono) for code-like details
+     and small labels only.
+   - Buttons are pills, cards are 14px. The gradient (--brand-gradient) is for the
+     hero drawing, the active tab, the Buildathon wordmark and the footer rule.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -53,48 +44,48 @@
       Tailwind utility is awkward (backgrounds, illustration fills).
    ------------------------------------------------------------------------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Color: surfaces. Flat neutral near-black (no gradient, per Mark). */
-  --bg: #09090a;
-  --bg-plain: #050506; /* opaque band for dense sections (Section surface="plain") */
-  --surface: #121213;
-  --surface-raised: #18181a;
-  --surface-hover: #1e1e20;
-  --overlay: rgb(9 9 10 / 0.8); /* translucent navbar fill */
+  /* Color: surfaces */
+  --bg: #ffffff;
+  --bg-plain: #f4f7f9; /* pale band (Section surface="plain") */
+  --surface: #ffffff;
+  --surface-raised: #f4f7f9;
+  --surface-hover: #f7fafb;
+  --overlay: rgb(255 255 255 / 0.82); /* translucent navbar fill */
 
   /* Color: lines */
-  --border: rgb(255 255 255 / 0.1);
-  --border-strong: rgb(255 255 255 / 0.16);
-  --border-hover: rgb(255 255 255 / 0.3);
-  --border-emphasis: rgb(255 255 255 / 0.42); /* linked card hover */
-  --border-control: rgb(255 255 255 / 0.5); /* secondary button outline, like a drawn box */
+  --border: #dde3e8;
+  --border-strong: #c8d1d8;
+  --border-hover: #8b98a3;
+  --border-emphasis: #004d71;
+  --border-control: #0b0d0f;
 
-  /* Color: text. Contrast (WCAG) on --bg / --surface / --surface-raised:
-     text 18.3 / 17.2 / 16.3, secondary 13.4 / 12.6 / 12.0,
-     muted 7.9 / 7.4 / 7.0, subtle 5.4 / 5.0 / 4.75 (all AA for body text). */
-  --text: #f5f5f5;
-  --text-secondary: #d4d4d4;
-  --text-muted: #a3a3a3;
-  --text-subtle: #868686;
-  --text-inverse: #09090a;
+  /* Color: text (all AA or better on --bg and --bg-plain) */
+  --text: #0b0d0f;
+  --text-secondary: #2c343b;
+  --text-muted: #56616b;
+  --text-subtle: #66717b;
+  --text-inverse: #ffffff;
 
-  /* Color: accent. --accent-brand is Triton blue itself (#004d71, from
-     edmonds.edu); too dark for text on black (2.2:1). --accent is the on-dark
-     tint (5.5:1 on --bg) used for focus rings and link hover. Nothing else. */
+  /* Color: accent. --accent-brand is Edmonds' blue (#004d71, from edmonds.edu).
+     The teal and green are ours, picked to sit with it. */
   --accent-brand: #004d71;
-  --accent: #3a8fb9;
-  --accent-soft: rgb(58 143 185 / 0.16);
+  --accent: #00638f;
+  --accent-soft: #e3f0f6;
+  --brand-teal: #0a8a96;
+  --brand-green: #4f9a3a;
+  --brand-gradient: linear-gradient(90deg, var(--accent-brand), var(--brand-teal) 55%, var(--brand-green));
 
-  /* Feedback (form states). Muted, not neon. */
-  --danger: #eb7b7b; /* 7.2:1 on --bg */
-  --success: #6fcf97; /* 10.5:1 on --bg */
+  /* Feedback (form states) */
+  --danger: #b3261e;
+  --success: #2c7a3f;
 
   /* Radii: near-square, Tech@NYU style. */
   --radius-sm: 2px;
-  --radius-control: 2px;
-  --radius-card: 4px;
-  --radius-panel: 6px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
   --radius-pill: 9999px;
 
   /* Layout. Page inset follows Tech@NYU's breakpoints:
@@ -103,7 +94,7 @@
   --container-narrow: 880px;
   --container-prose: 680px;
   --page-inset: 16px;
-  --nav-height: 68px; /* Tech@NYU's bar height */
+  --nav-height: 84px;
   --section-space: 72px; /* vertical padding of a Section; grows by breakpoint */
 
   /* Motion */
@@ -114,65 +105,22 @@
   --duration-slow: 360ms;
   --duration-reveal: 700ms;
   --duration-enter: 600ms; /* fade-down: navbar and hero on page load */
-  --marquee-duration: 60s;
-  --columns-duration: 70s; /* PhotoColumns: one full vertical loop */
 
   /* Focus */
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 
   /* Elevation: none. Kept as variables so older class strings still compile. */
-  --shadow-card: none;
+  --shadow-card: 0 2px 10px rgb(11 13 15 / 0.08);
   --shadow-card-hover: none;
-  --shadow-popover: 0 16px 48px -8px rgb(0 0 0 / 0.6);
-
-  /* Page background ("cubes"): 40px major cells, 10px minor cells,
-     centered horizontally, origin at the top of the viewport. */
-  --grid-major: rgb(255 255 255 / 0.07);
-  --grid-minor: rgb(255 255 255 / 0.025);
-  --grid-major-size: 40px;
-  --grid-minor-size: 10px;
-  --grid-layers:
-    linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 0 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-minor) 0 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 0 1px, transparent 1px);
-  --grid-sizes:
-    var(--grid-major-size) var(--grid-major-size), var(--grid-major-size) var(--grid-major-size),
-    var(--grid-minor-size) var(--grid-minor-size), var(--grid-minor-size) var(--grid-minor-size);
-  --grid-position: 50% 0, 50% 0, 50% 0, 50% 0;
-
-  /* Noise: our own feTurbulence grain, white with alpha taken from the
-     noise's red channel. 256px tile, stitched so it has no seams.
-     --noise (page, cards): alpha ~0-7%, mean ~3.5%.
-     --noise-faint (plain bands): half that, so plain bands read darker
-     than the gridded hero, as on Tech@NYU. */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.16 0 0 0 -0.045'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
-  --noise-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.08 0 0 0 -0.022'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
-  --noise-size: 256px 256px;
-  /* Legacy names (v1). Same texture. */
-  --grain: var(--noise);
-  --grain-opacity: 1;
+  --shadow-popover: 0 16px 48px -8px rgb(11 13 15 / 0.18);
 
   /* Isometric illustrations (components/illustrations). Opaque face fills
      so hidden lines are occluded; strokes use currentColor. */
-  --iso-top: #1a1a1c;
-  --iso-left: #101011;
-  --iso-right: #0a0a0b;
-  --iso-light: #e6e6e6; /* focal faces (key tops, paper) */
-  --iso-ink: #0a0a0b; /* lines drawn on light faces */
-  /* Hero laptop: drawn like the other illustrations (white line art), but the
-     body is clear: faint translucent white faces so the page grid shows through,
-     outlined in the same off-white as the iso drawings. Keys, hinge and screen
-     stay solid black. */
-  --laptop-metal: rgb(255 255 255 / 0.035); /* deck top, lid */
-  --laptop-metal-shade: rgb(255 255 255 / 0.07); /* sides, front edge, trackpad */
-  --laptop-edge: var(--text-secondary); /* outlines (same as the iso drawings) */
-  --laptop-key: #0a0a0b;
-  --laptop-key-top: #141415;
-  --laptop-key-edge: rgb(255 255 255 / 0.22); /* thin keycap outline */
-  --laptop-screen: #0a0a0b;
-  --laptop-mark: #e6e6e6; /* power mark on the Touch ID key */
-  --laptop-backlight: #f4f4f4; /* backlit legends on the E / D / C keys */
+  --iso-top: #ffffff;
+  --iso-left: #e8eff3;
+  --iso-right: #d5e0e7;
+  --iso-light: #00638f; /* focal faces */
+  --iso-ink: #ffffff; /* lines drawn on focal faces */
 }
 
 @media (min-width: 600px) {
@@ -191,15 +139,6 @@
   :root {
     --page-inset: 64px;
   }
-}
-
-/* Accent kill-switch: neutral gray everywhere the blue would appear. */
-html[data-accent="none"],
-[data-accent="none"] {
-  --accent-brand: #3a3d42;
-  --accent: #b5b5b5;
-  --accent-soft: rgb(255 255 255 / 0.08);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }
 
 /* ---------------------------------------------------------------------------
@@ -258,6 +197,11 @@ html[data-accent="none"],
   --text-lead--line-height: 1.5;
   --text-lead--letter-spacing: -0.01em;
 
+  --text-lead-lg: 1.875rem; /* 30: hero line */
+  --text-lead-lg--line-height: 1.25;
+  --text-2xl: 1.5rem; /* 24 */
+  --text-2xl--line-height: 1.3;
+
   --text-base: 1rem; /* 16: body */
   --text-base--line-height: 1.6;
   --text-base--letter-spacing: 0em;
@@ -278,10 +222,10 @@ html[data-accent="none"],
   --text-label--line-height: 1.35;
   --text-label--letter-spacing: -0.01em;
 
-  --radius-sm: 2px;
-  --radius-control: 2px;
-  --radius-card: 4px;
-  --radius-panel: 6px;
+  --radius-sm: 4px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
 
   /* Letter-spacing for Geist Mono UI text (nav links, buttons): tracking-mono */
   --tracking-mono: -0.01em;
@@ -313,6 +257,8 @@ html[data-accent="none"],
   --color-accent: var(--accent);
   --color-accent-brand: var(--accent-brand);
   --color-accent-soft: var(--accent-soft);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-green: var(--brand-green);
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-white: #ffffff;
@@ -339,42 +285,14 @@ html[data-accent="none"],
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background-color: transparent;
+    background-color: var(--bg);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     letter-spacing: var(--text-base--letter-spacing);
   }
 
-  /* Page background, fixed to the viewport (two cheap compositor layers,
-     no animation, no background-attachment: fixed):
-     ::before = flat near-black + feTurbulence grain (no gradient)
-     ::after  = the square grid, even across the viewport like Tech@NYU. */
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  body::before {
-    background-color: var(--bg);
-    background-image: var(--noise);
-    background-size: var(--noise-size);
-    background-repeat: repeat;
-  }
-  body::after {
-    background-image: var(--grid-layers);
-    background-size: var(--grid-sizes);
-    background-position: var(--grid-position);
-  }
-  body > * {
-    position: relative;
-    z-index: 1;
-  }
-
   ::selection {
-    background: rgb(255 255 255 / 0.2);
+    background: var(--accent-soft);
     color: var(--text);
   }
 
@@ -455,50 +373,26 @@ html[data-accent="none"],
   font-weight: 400;
 }
 
-/* Grain on a surface (cards, panels). Element must be position: relative. */
-@utility grain {
-  isolation: isolate;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background-image: var(--noise);
-    background-size: var(--noise-size);
-  }
-}
-
-/* Opaque, grid-free band (Tech@NYU switches to plain black below the hero).
-   Use via <Section surface="plain">. */
+/* Pale band. Use via <Section surface="plain">. */
 @utility surface-plain {
   background-color: var(--bg-plain);
-  background-image: var(--noise-faint);
-  background-size: var(--noise-size);
 }
 
-/* Navbar "grid" surface: the same grain + grid as the fixed page background, at the
-   same positions, so over the hero the bar is indistinguishable from the page. */
-.nav-surface-grid {
-  background-color: var(--bg);
-  background-image: var(--grid-layers), var(--noise);
-  background-size: var(--grid-sizes), var(--noise-size);
-  background-position: var(--grid-position), 0 0;
-  background-repeat: repeat;
+/* Fine diagonal lines (footer dividers). */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 8px);
 }
-/* Navbar dissolve canvas: one canvas pixel per 8px block, scaled up crisply. */
-.nav-dissolve {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+/* Dot grid behind the program drawings. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-/* The grid on an element (e.g. a band inside a plain area). Scrolls with it. */
-@utility surface-grid {
-  background-color: var(--bg);
-  background-image: var(--grid-layers), var(--noise);
-  background-size: var(--grid-sizes), var(--noise-size);
-  background-position: var(--grid-position), 0 0;
+/* Text filled with the brand gradient. */
+@utility text-gradient {
+  background-image: var(--brand-gradient);
+  background-clip: text;
+  color: transparent;
 }
 
 /* Accessible hidden text. */
@@ -582,66 +476,39 @@ html[data-accent="none"],
   transform: rotate(45deg);
 }
 
-/* Marquee (Gallery) */
-.marquee {
-  --marquee-gap: 16px;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: var(--marquee-gap);
-  animation: marquee var(--marquee-duration) linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee[data-paused="true"] .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(calc(-50% - var(--marquee-gap) / 2));
+/* Hero drawing: traces draw themselves outward from the power button. Each path has
+   pathLength="1"; visible (fully drawn) without animation support. */
+@keyframes trace-draw {
+  /* Hidden until it moves: round caps would show as a dot at length 0. */
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
   }
+  8% {
+    opacity: 1;
+  }
+}
+.trace {
+  stroke-dasharray: 1;
+  animation: trace-draw 1100ms var(--ease-in-out) var(--trace-delay, 0ms) backwards;
+}
+@keyframes trace-pop {
+  from {
+    opacity: 0;
+  }
+}
+.trace-end {
+  animation: trace-pop 300ms ease-out var(--trace-delay, 0ms) backwards;
 }
 
-/* PhotoColumns: two vertical columns scrolling in opposite directions. */
-.photo-columns {
-  --columns-gap: 12px;
-}
-.photo-col {
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-}
-.photo-col-track {
-  display: flex;
-  flex-direction: column;
-  gap: var(--columns-gap);
-  animation: photo-col-up var(--columns-duration) linear infinite;
-}
-.photo-col[data-direction="down"] .photo-col-track {
-  animation-name: photo-col-down;
-}
-/* Each column pauses on its own, and only while a photo in it is hovered
-   (not the gaps or the copy between columns). The other column keeps moving. */
-.photo-col:has(.photo-col-track > li:hover) .photo-col-track,
-.photo-col:focus-within .photo-col-track {
-  animation-play-state: paused;
-}
-@keyframes photo-col-up {
-  from {
-    transform: translateY(0);
-  }
+/* Small tool tiles around the programs heading. */
+@keyframes tile-float {
   to {
-    transform: translateY(calc(-50% - var(--columns-gap) / 2));
+    transform: translateY(-10px) rotate(3deg);
   }
 }
-@keyframes photo-col-down {
-  from {
-    transform: translateY(calc(-50% - var(--columns-gap) / 2));
-  }
-  to {
-    transform: translateY(0);
-  }
+.tile-float {
+  animation: tile-float 3.6s ease-in-out var(--float-delay, 0ms) infinite alternate;
 }
 
 /* Reveal (fade-and-rise). Only hidden after JS opts the element in, so
@@ -797,39 +664,14 @@ html[data-accent="none"],
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee-track,
-  .photo-col-track {
-    animation: none !important;
-    transform: none !important;
-  }
+  .trace,
+  .trace-end,
+  .tile-float,
   .fade-down {
     animation: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-  }
-  /* Marquee: a static, swipeable strip. */
-  .marquee {
-    overflow-x: auto;
-    mask-image: none;
-    scrollbar-width: thin;
-  }
-  .marquee-dup,
-  .photo-col-dup {
-    display: none;
-  }
-}
-
-/* PhotoColumns below 840px: static, two tiles per column, no fade. */
-@media (max-width: 839.98px) {
-  .photo-col {
-    mask-image: none;
-  }
-  .photo-col-track {
-    animation: none;
-  }
-  .photo-col-track > li:nth-child(n + 3) {
-    display: none;
   }
 }

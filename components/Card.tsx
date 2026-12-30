@@ -28,9 +28,8 @@ export type CardProps = {
 const pad = { sm: "p-5", md: "p-6 sm:p-8", lg: "p-7 sm:p-10" };
 
 /**
- * Square-cornered, hairline-bordered surface with grain (Tech@NYU program
- * card). Linked cards brighten their border (white 42%) and lift their
- * surface one step on hover; no glow, no shadow, no movement.
+ * Rounded, hairline-bordered surface. Linked cards get a blue border and a soft
+ * shadow on hover.
  */
 export function Card({
   href,
@@ -46,9 +45,9 @@ export function Card({
 }: CardProps) {
   void _fig;
   const cls = clsx(
-    "group relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface grain",
+    "group relative flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface ",
     href &&
-      "transition-[border-color,background-color] duration-200 ease-out hover:border-border-emphasis hover:bg-surface-hover focus-visible:outline-offset-4",
+      "transition-[border-color,box-shadow] duration-200 ease-out hover:border-border-emphasis hover:shadow-[var(--shadow-card)] focus-visible:outline-offset-4",
     className,
   );
   const body = (
@@ -71,42 +70,11 @@ export function Card({
   return <div className={cls}>{body}</div>;
 }
 
-/** Large framed surface: hairline border, 6px radius, grain. No highlight line, no shadow. */
+/** Large framed surface: hairline border, 18px radius. */
 export function Panel({ className, children }: { className?: string; children?: ReactNode }) {
   return (
-    <div className={clsx("relative overflow-hidden rounded-panel border border-border bg-surface grain", className)}>
+    <div className={clsx("relative overflow-hidden rounded-panel border border-border bg-surface ", className)}>
       {children}
-    </div>
-  );
-}
-
-/**
- * Stand-in for a missing photo: a plain dark tile with a hairline border and a
- * small mono caption. No stock imagery, no glow.
- */
-export function Placeholder({
-  caption,
-  aspect = "16/10",
-  className,
-}: {
-  caption?: ReactNode;
-  /** CSS aspect-ratio, e.g. "4/3", "4/5", "1/1". Default "16/10". */
-  aspect?: string;
-  className?: string;
-}) {
-  return (
-    <div
-      role={caption ? "img" : undefined}
-      aria-label={typeof caption === "string" ? caption : undefined}
-      aria-hidden={caption ? undefined : true}
-      className={clsx("relative overflow-hidden rounded-sm border border-border bg-surface-raised grain", className)}
-      style={{ aspectRatio: aspect }}
-    >
-      {caption && (
-        <span className="label-mono absolute bottom-3 left-3 text-fg-subtle" aria-hidden>
-          {caption}
-        </span>
-      )}
     </div>
   );
 }

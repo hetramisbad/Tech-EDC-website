@@ -1,46 +1,41 @@
-import Link from "next/link";
-import { navItems, site } from "@/content/site";
+import { site, socials } from "@/content/site";
+import { footerCopy } from "@/content/pages";
 import { Container } from "./Container";
-import { Logo } from "./Logo";
+import { Icon, type IconName } from "./Icon";
 import { SmartLink } from "./SmartLink";
-import { SocialLinks } from "./SocialLinks";
 
-/** Minimal site footer: logo, short nav, socials, copyright. Rendered by the root layout. */
+const icons: Record<string, IconName> = { Instagram: "instagram", Discord: "discord", LinkedIn: "linkedin" };
+
+/** Gradient rule, credit line, social links split by hatched strips, then a small line about the club. */
 export function Footer() {
-  const year = new Date().getFullYear();
+  const links = [...socials.map((s) => ({ label: s.label, href: s.href })), { label: "Email", href: `mailto:${site.email}` }];
   return (
-    <footer className="border-t border-border">
-      <Container className="flex flex-col gap-10 py-12 md:py-14">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="flex flex-col gap-3">
-            <Link href="/" className="-m-1 flex self-start rounded-control p-1" aria-label={`${site.name} home`}>
-              <Logo />
-            </Link>
-            <p className="max-w-[300px] text-sm text-fg-muted">The technology club at {site.college}.</p>
-          </div>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <SmartLink
-                    href={item.href}
-                    external={item.external}
-                    className="font-mono text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
-                  >
-                    {item.label}
-                  </SmartLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div className="flex flex-col-reverse gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-xs text-fg-subtle">
-            © {year} {site.name}. All rights reserved.
-          </p>
-          <SocialLinks />
-        </div>
+    <footer>
+      <div aria-hidden className="h-2 bg-(image:--brand-gradient)" />
+      <Container className="flex flex-col items-center justify-between md:flex-row">
+        <p className="py-8 text-lg font-medium text-fg">
+          {footerCopy.credit} © {new Date().getFullYear()}
+        </p>
+        <ul className="flex w-full max-w-md items-stretch md:w-auto">
+          {links.map((l, i) => (
+            <li key={l.label} className="flex flex-1 items-stretch">
+              {i > 0 && <span aria-hidden className="hatch w-3 shrink-0 sm:w-5" />}
+              <SmartLink
+                href={l.href}
+                className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2 px-1 py-7 text-sm font-medium text-fg transition-colors duration-150 hover:bg-surface-raised hover:text-accent sm:min-w-24"
+              >
+                <Icon name={icons[l.label] ?? "mail"} size={26} />
+                {l.label}
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
       </Container>
+      <div className="border-t border-border py-6">
+        <Container>
+          <p className="text-center text-sm text-fg-muted">{footerCopy.about}</p>
+        </Container>
+      </div>
     </footer>
   );
 }

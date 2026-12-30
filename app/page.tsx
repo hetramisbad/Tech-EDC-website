@@ -1,147 +1,173 @@
+import type { CSSProperties, ReactNode } from "react";
 import {
-  Accordion,
-  ArrowLink,
   Button,
-  Card,
+  Container,
+  Icon,
   IsoBuildCohort,
   IsoBuildathon,
-  IsoCommunity,
   IsoMentorship,
   JoinUs,
-  // NetworkGrid,
-  PhotoColumns,
-  Section,
-  SocialLinks,
-  type IllustrationProps,
+  PowerAt,
+  SmartLink,
+  type IconName,
 } from "@/components";
-import type { ComponentType } from "react";
-import { faq } from "@/content/faq";
-import { programs } from "@/content/programs";
-import { site } from "@/content/site";
+import { buildathon } from "@/content/buildathon";
 import { homeCopy } from "@/content/home";
+import { meetings } from "@/content/meetings";
+import { programs } from "@/content/programs";
 import { Hero } from "./_home/Hero";
+import { ProgramTabs } from "./_home/ProgramTabs";
+import { WeekCalendar } from "./_home/WeekCalendar";
 
-/** Isometric drawing at the bottom of each program card, by program slug. */
-const programArt: Record<string, ComponentType<IllustrationProps>> = {
-  "build-cohort": IsoBuildCohort,
-  mentorship: IsoMentorship,
-  buildathon: IsoBuildathon,
+const programLook: Record<string, { icon: IconName; art: ReactNode }> = {
+  "build-cohort": { icon: "cube", art: <IsoBuildCohort className="w-full" /> },
+  mentorship: { icon: "chat", art: <IsoMentorship className="w-full" /> },
+  buildathon: { icon: "bolt", art: <IsoBuildathon className="w-full" /> },
 };
 
 /*
-  Home. Section order and layout follow Tech@NYU:
-  Hero (grid) → (Network, off) → Community (plain) → Programs (plain, centered)
-  → Events (grid, photo columns) → FAQ (plain) → Connect (grid) → Join Us (grid).
+  Home. Section order follows scottylabs.org, without its photo carousels:
+  Hero → programs in tabs → hackathon band → Join Us (sessions, calendar) → newsletter.
   The root layout supplies <Navbar/>, <main id="content"> and <Footer/>.
 */
 export default function Home() {
-  const { community, programs: programsCopy, events, faq: faqCopy, connect } = homeCopy;
+  const { programs: programsCopy, buildathon: hack, join, newsletter } = homeCopy;
 
   return (
     <>
       <Hero />
 
-      {/* PARTNERS: uncomment when Tech@EDC has partners (add entries to content/network.ts) */}
-      {/* <NetworkGrid /> */}
-
-      {/* Community: text left, illustration right (from 1080px). */}
-      <Section id="community" surface="plain" ariaLabel={community.title}>
-        <div className="grid items-center gap-12 py-4 lg:min-h-120 lg:grid-cols-2 lg:gap-20">
-          <div className="flex max-w-130 flex-col gap-5">
-            <h2 className="text-h2 text-fg">{community.title}</h2>
-            <p className="text-base text-fg-muted sm:text-lg">{community.intro}</p>
+      <section id="programs" aria-labelledby="programs-title" className="section-space">
+        <Container>
+          <div className="relative py-16 text-center sm:py-24">
+            <Tiles />
+            <h2 id="programs-title" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-h2 text-fg">
+              {programsCopy.title.from}{" "}
+              <span className="relative inline-block border-2 border-accent px-2 py-1">
+                {programsCopy.title.idea}
+                {["-top-1 -left-1", "-top-1 -right-1", "-bottom-1 -left-1", "-right-1 -bottom-1"].map((at) => (
+                  <span key={at} aria-hidden className={`absolute size-2 border-2 border-accent bg-bg ${at}`} />
+                ))}
+              </span>{" "}
+              {programsCopy.title.to}{" "}
+              <span>
+                <span aria-hidden className="font-normal text-fg-subtle">
+                  &lt;
+                </span>
+                {programsCopy.title.demo}
+                <span aria-hidden className="font-normal text-fg-subtle">
+                  /&gt;
+                </span>
+              </span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-fg-muted sm:text-lead">{programsCopy.intro}</p>
           </div>
-          <div aria-hidden className="mx-auto w-full max-w-80 text-fg-secondary sm:max-w-96 lg:max-w-110">
-            <IsoCommunity className="w-full" />
-          </div>
-        </div>
-      </Section>
+          <ProgramTabs
+            label="Programs"
+            cta={programsCopy.cta}
+            tabs={programs.map((p) => ({ slug: p.slug, name: p.name, summary: p.summary, href: p.href, ...programLook[p.slug] }))}
+          />
+        </Container>
+      </section>
 
-      {/* Programs: centered heading, three square-cornered cards with art flush at the bottom. */}
-      <Section
-        id="programs"
-        surface="plain"
-        align="center"
-        title={programsCopy.title}
-        intro={<p>{programsCopy.intro}</p>}
-        className="pt-0!"
-      >
-        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {programs.map((p) => {
-            const Art = programArt[p.slug];
-            return (
-              <li key={p.slug} className="flex">
-                <Card
-                  href={p.href}
-                  title={p.name}
-                  footer={<ArrowLink>{programsCopy.cta}</ArrowLink>}
-                  media={Art ? <Art className="w-full max-w-75 text-fg-secondary" /> : undefined}
-                  className="w-full"
-                >
-                  {p.summary}
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-
-      {/* Events: photo columns flanking centered text. */}
-      <Section id="events" ariaLabel={events.title}>
-        <PhotoColumns label={events.galleryLabel} placeholderCaptions={[...events.captions]}>
-          <h2 className="text-h2 text-fg">{events.title}</h2>
-          {events.intro.map((line) => (
-            <p key={line} className="max-w-110 text-base text-fg-muted sm:text-lg">
-              {line}
-            </p>
-          ))}
-          <div className="mt-2">
-            <Button href={site.links.luma} external variant="secondary" icon="arrow-up-right">
-              {events.cta}
+      <section id="buildathon" aria-labelledby="buildathon-title" className="section-space surface-plain">
+        <Container className="flex flex-col items-center text-center">
+          <h2 id="buildathon-title" className="flex flex-col items-center gap-6 text-h2 text-fg">
+            <span>{hack.lead}</span>
+            <Wordmark name={buildathon.name} />
+          </h2>
+          <dl className="mt-12 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {buildathon.facts.map((f) => (
+              <div key={f.label} className="flex flex-col gap-2 rounded-card border border-border bg-bg p-6 text-left">
+                <dt className="label-mono text-fg-muted">{f.label}</dt>
+                <dd className="text-lead font-semibold text-fg">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row sm:gap-5">
+            <Button href={buildathon.signupHref} size="lg">
+              {hack.cta}
+            </Button>
+            <Button href="/buildathon/" size="lg" variant="secondary">
+              {hack.more}
             </Button>
           </div>
-        </PhotoColumns>
-      </Section>
+        </Container>
+      </section>
 
-      {/* FAQ: title and contact left, accordion right. */}
-      <Section id="faq" surface="plain" ariaLabel={faqCopy.title}>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col items-start gap-6 lg:col-span-4">
-            <h2 className="text-h2 text-fg">{faqCopy.title}</h2>
-            <StillHaveQuestions className="hidden lg:flex" />
+      <section id="join" aria-labelledby="join-title" className="pt-[var(--section-space)]">
+        <Container>
+          <h2 id="join-title" className="text-center text-h2 text-fg">
+            {join.title}
+          </h2>
+          <h3 className="mt-10 text-2xl font-bold text-fg">{meetings.title}</h3>
+          <p className="mt-1 text-lg text-fg-muted italic">{meetings.when}</p>
+          <ul className="mt-5 overflow-hidden rounded-card border border-border">
+            {meetings.rows.map((r) => (
+              <li key={r.name} className="border-t border-border px-5 py-4 first:border-t-0 even:bg-bg-plain">
+                <p className="text-lg font-semibold text-fg">{r.name}</p>
+                <p className="mt-0.5 flex items-center gap-1.5 text-base text-fg-muted">
+                  <Icon name="pin" />
+                  {r.href ? (
+                    <SmartLink href={r.href} className="text-accent underline-offset-4 hover:underline">
+                      {r.where}
+                    </SmartLink>
+                  ) : (
+                    r.where
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10">
+            <WeekCalendar />
           </div>
-          <div className="lg:col-span-8">
-            <Accordion items={faq} />
-            <StillHaveQuestions className="mt-10 lg:hidden" />
-          </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
-      {/* Connect: one bordered box, heading and icon links centered. */}
-      <Section id="connect" ariaLabel={connect.title}>
-        <div className="relative flex flex-col items-center gap-4 rounded-card border border-border bg-surface px-6 py-14 text-center grain sm:py-20 lg:w-1/2">
-          <h2 className="text-h2 text-fg">{connect.title}</h2>
-          <p className="text-base text-fg-muted">{connect.intro}</p>
-          <SocialLinks className="mt-4" />
-        </div>
-      </Section>
-
-      <JoinUs />
+      <JoinUs title={newsletter.title} />
     </>
   );
 }
 
-/** "Still have questions? Say hello." + the club email, as in Join Us. */
-function StillHaveQuestions({ className }: { className?: string }) {
+/** Buildathon wordmark: the "o" is the club's power mark. */
+function Wordmark({ name }: { name: string }) {
+  const at = name.lastIndexOf("o");
   return (
-    <div className={`flex flex-col gap-1.5 ${className ?? ""}`}>
-      <p className="label-mono text-fg-muted">{homeCopy.faq.stillPrompt}</p>
-      <a
-        href={`mailto:${site.email}`}
-        className="self-start font-mono text-sm text-fg underline decoration-border-hover underline-offset-4 transition-colors hover:text-accent hover:decoration-current"
-      >
-        {site.email} <span aria-hidden>→</span>
-      </a>
+    <span role="img" aria-label={name} className="inline-flex items-baseline text-[clamp(3.25rem,13vw,10rem)] leading-none font-black tracking-tighter">
+      <span aria-hidden className="text-gradient pb-[0.05em]">
+        {name.slice(0, at)}
+      </span>
+      <PowerAt className="mx-[0.03em] text-[color:var(--brand-green)] [--at-h:0.56em]" />
+      <span aria-hidden className="pb-[0.05em] text-[color:var(--brand-green)]">
+        {name.slice(at + 1)}
+      </span>
+    </span>
+  );
+}
+
+const tiles: { icon: IconName; at: string; delay: number }[] = [
+  { icon: "pen", at: "top-0 left-[4%]", delay: 0 },
+  { icon: "terminal", at: "-top-2 left-[31%]", delay: -900 },
+  { icon: "braces", at: "top-1 right-[30%]", delay: -1800 },
+  { icon: "chip", at: "top-4 right-[5%]", delay: -2700 },
+  { icon: "cursor", at: "bottom-0 left-[12%]", delay: -1400 },
+  { icon: "branch", at: "right-[13%] bottom-1", delay: -500 },
+];
+
+/** Small floating tool tiles around the heading. */
+function Tiles() {
+  return (
+    <div aria-hidden>
+      {tiles.map((t) => (
+        <span
+          key={t.icon}
+          style={{ "--float-delay": `${t.delay}ms` } as CSSProperties}
+          className={`tile-float absolute flex size-11 items-center justify-center rounded-control border border-border bg-bg text-accent shadow-[var(--shadow-card)] sm:size-14 ${t.at}`}
+        >
+          <Icon name={t.icon} size={26} />
+        </span>
+      ))}
     </div>
   );
 }

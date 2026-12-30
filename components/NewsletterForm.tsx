@@ -111,7 +111,7 @@ export function NewsletterForm({ endpoint = site.newsletter.endpoint, className 
 
   const inputCls = (err?: string) =>
     clsx(
-      "h-11 w-full rounded-control border bg-bg-plain/60 px-3 font-mono text-sm text-fg placeholder:text-fg-subtle",
+      "h-11 w-full rounded-control border bg-bg px-4 text-base text-fg placeholder:text-fg-subtle",
       "transition-[border-color,box-shadow] duration-150 hover:border-border-hover",
       "focus-visible:border-accent focus-visible:shadow-[0_0_0_1px_var(--accent)] focus-visible:outline-none",
       "disabled:opacity-60",

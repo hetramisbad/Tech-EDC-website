@@ -49,9 +49,6 @@ export default async function ProgramPage({ params }: PageProps<"/programs/[slug
     { label: copy.application.labels.eligibility, body: program.application.eligibility },
   ];
 
-  // Bands follow Tech@NYU's program pages: hero on the grid, then plain black
-  // (Overview, Outcomes, Expectations), Timeline back on the grid, Application
-  // plain, and Join Us on the grid again.
   return (
     <>
       <PageHeader

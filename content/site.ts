@@ -22,7 +22,7 @@ export const site = {
     endpoint: "",
   },
   announcement: {
-    // Pill badge above the hero headline. Set `text` to "" to hide it.
+    // Outlined notice under the hero drawing. Set `text` to "" to hide it.
     text: "Applications for Winter quarter open soon",
     href: "/#programs",
   },
@@ -31,11 +31,9 @@ export const site = {
 export type NavItem = { label: string; href: string; external?: boolean };
 
 export const navItems: NavItem[] = [
-  { label: "Programs", href: "/#programs" },
-  { label: "Events", href: site.links.luma, external: true },
   { label: "Team", href: "/team/" },
+  { label: "Sponsors", href: "/sponsors/" },
   { label: "Blog", href: "/blog/" },
-  { label: "Contact", href: `mailto:${site.email}`, external: true },
 ];
 
 export const socials = [
