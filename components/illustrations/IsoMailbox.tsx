@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Box, Face, IsoSvg, IsoText, line, makeFx, path, pts, thin, tone, type IllustrationProps, type V3 } from "./iso";
+import { MailboxFlag } from "./MailboxFlag";
 
 const L = 138; // length (x)
 const W = 68; // width (y)
@@ -13,7 +14,7 @@ const roof = (x: number, t: number, r = R): V3 => [x, R + r * Math.cos(t), H + r
 /** Mailbox end profile (walls plus round top) at x, inset by `k`. */
 const profile = (x: number, k = 0): V3[] => [[x, W - k, k], ...range(24, 0, Math.PI).map((t) => roof(x, t, R - k)), [x, k, k]];
 
-/** Curbside mailbox: door down and flag up. For Join Us. */
+/** Curbside mailbox: door down, flag rising as it scrolls into view. For Join Us. */
 export function IsoMailbox({ className, title }: IllustrationProps) {
   const fx = makeFx(useId());
   // The roof is visible up to where it curves away from the viewer (135 degrees).
@@ -49,9 +50,8 @@ export function IsoMailbox({ className, title }: IllustrationProps) {
       <Face p={[[L, W, -4], [L + H, W, -4], [L + H, W, 0], [L, W, 0]]} fill={tone.left} />
       <Face p={door(0)} fill={tone.top} />
 
-      {/* Flag, up */}
-      <Box at={[106, W, 24]} size={[7, 3, 62]} rightFx={fx.hatch} />
-      <Box at={[76, W, 66]} size={[30, 3, 20]} left={tone.light} />
+      {/* Flag: swings up on scroll */}
+      <MailboxFlag x={98} y={W} z={34} />
     </IsoSvg>
   );
 }
