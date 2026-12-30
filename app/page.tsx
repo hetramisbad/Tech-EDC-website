@@ -7,7 +7,6 @@ import {
   IsoBuildathon,
   IsoMentorship,
   JoinUs,
-  PowerAt,
   SmartLink,
   type IconName,
 } from "@/components";
@@ -15,6 +14,7 @@ import { buildathon } from "@/content/buildathon";
 import { homeCopy } from "@/content/home";
 import { meetings } from "@/content/meetings";
 import { programs } from "@/content/programs";
+import { BuildathonWordmark } from "./_home/BuildathonWordmark";
 import { Hero } from "./_home/Hero";
 import { ProgramTabs } from "./_home/ProgramTabs";
 import { WeekCalendar } from "./_home/WeekCalendar";
@@ -72,9 +72,9 @@ export default function Home() {
 
       <section id="buildathon" aria-labelledby="buildathon-title" className="section-space surface-plain">
         <Container className="flex flex-col items-center text-center">
-          <h2 id="buildathon-title" className="flex flex-col items-center gap-6 text-h2 text-fg">
+          <h2 id="buildathon-title" className="flex w-full flex-col items-center gap-6 text-h2 text-fg">
             <span>{hack.lead}</span>
-            <Wordmark name={buildathon.name} />
+            <BuildathonWordmark name={buildathon.name} className="h-auto w-full max-w-4xl" />
           </h2>
           <dl className="mt-12 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {buildathon.facts.map((f) => (
@@ -127,22 +127,6 @@ export default function Home() {
 
       <JoinUs title={newsletter.title} />
     </>
-  );
-}
-
-/** Buildathon wordmark: the "o" is the club's power mark. */
-function Wordmark({ name }: { name: string }) {
-  const at = name.lastIndexOf("o");
-  return (
-    <span role="img" aria-label={name} className="inline-flex items-baseline text-[clamp(3.25rem,13vw,10rem)] leading-none font-black tracking-tighter">
-      <span aria-hidden className="text-gradient pb-[0.05em]">
-        {name.slice(0, at)}
-      </span>
-      <PowerAt className="mx-[0.03em] text-[color:var(--brand-green)] [--at-h:0.56em]" />
-      <span aria-hidden className="pb-[0.05em] text-[color:var(--brand-green)]">
-        {name.slice(at + 1)}
-      </span>
-    </span>
   );
 }
 

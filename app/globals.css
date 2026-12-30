@@ -10,7 +10,7 @@
    - Type: Satoshi (font-sans). Geist Mono (font-mono) for code-like details
      and small labels only.
    - Buttons have 10px corners (no pills), cards are 14px. The gradient (--brand-gradient) is for the
-     active tab, the Buildathon wordmark and the footer rule.
+     active tab and the footer rule.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -375,13 +375,6 @@
 @utility dot-grid {
   background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
   background-size: 20px 20px;
-}
-
-/* Text filled with the brand gradient. */
-@utility text-gradient {
-  background-image: var(--brand-gradient);
-  background-clip: text;
-  color: transparent;
 }
 
 /* Accessible hidden text. */
