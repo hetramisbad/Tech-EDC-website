@@ -1,14 +1,14 @@
-import { Button, Container, SmartLink } from "@/components";
+import { Button, Container, IsoFerry, SmartLink } from "@/components";
 import { site } from "@/content/site";
 import { homeCopy } from "@/content/home";
-import { HeroArt } from "./HeroArt";
 
-/** Name with drawn type guides, one line, a short paragraph, two buttons, then the drawing. */
+/** Name with drawn type guides, one line, a short paragraph, two buttons, and the ferry (beside the text from 1080px, below it on smaller screens). */
 export function Hero() {
   const copy = homeCopy.hero;
   return (
-    <section aria-labelledby="hero-title" className="overflow-hidden">
-      <Container className="pt-6 sm:pt-4">
+    <section aria-labelledby="hero-title" className="overflow-x-clip">
+      <Container className="grid items-center gap-x-6 gap-y-10 pt-6 sm:pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0">
         <div className="fade-down relative w-fit pt-20">
           {/* Spec label pointing at the name, like an inspector in a design tool. */}
           <p
@@ -37,8 +37,11 @@ export function Hero() {
             {copy.secondaryCta}
           </Button>
         </div>
+        </div>
+        <div aria-hidden className="fade-down relative mx-auto w-full max-w-2xl text-fg-secondary [--fade-delay:200ms] lg:max-w-none lg:pt-10">
+          <IsoFerry className="w-full" />
+        </div>
       </Container>
-      <HeroArt className="mt-8 h-72 w-full sm:h-96 lg:h-[clamp(380px,36vw,560px)]" />
       {site.announcement.text && (
         <Container className="mt-8">
           <SmartLink

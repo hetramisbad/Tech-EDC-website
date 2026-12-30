@@ -10,7 +10,7 @@
    - Type: Satoshi (font-sans). Geist Mono (font-mono) for code-like details
      and small labels only.
    - Buttons are pills, cards are 14px. The gradient (--brand-gradient) is for the
-     hero drawing, the active tab, the Buildathon wordmark and the footer rule.
+     active tab, the Buildathon wordmark and the footer rule.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -465,29 +465,26 @@
   transform: rotate(45deg);
 }
 
-/* Hero drawing: traces draw themselves outward from the power button. Each path has
-   pathLength="1"; visible (fully drawn) without animation support. */
-@keyframes trace-draw {
-  /* Hidden until it moves: round caps would show as a dot at length 0. */
+/* Hero ferry: a slow bob, and steam off the mug. */
+@keyframes ferry-bob {
+  to {
+    transform: translateY(5px);
+  }
+}
+.ferry {
+  animation: ferry-bob 3.2s ease-in-out infinite alternate;
+}
+@keyframes steam-rise {
   from {
-    stroke-dashoffset: 1;
-    opacity: 0;
+    opacity: 0.35;
+    transform: translateY(3px);
   }
-  8% {
-    opacity: 1;
-  }
-}
-.trace {
-  stroke-dasharray: 1;
-  animation: trace-draw 1100ms var(--ease-in-out) var(--trace-delay, 0ms) backwards;
-}
-@keyframes trace-pop {
-  from {
-    opacity: 0;
+  to {
+    transform: translateY(-3px);
   }
 }
-.trace-end {
-  animation: trace-pop 300ms ease-out var(--trace-delay, 0ms) backwards;
+.steam {
+  animation: steam-rise 2.6s ease-in-out infinite alternate;
 }
 
 /* Small tool tiles around the programs heading. */
@@ -653,8 +650,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .trace,
-  .trace-end,
+  .ferry,
+  .steam,
   .tile-float,
   .fade-down {
     animation: none !important;

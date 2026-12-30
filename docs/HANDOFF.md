@@ -7,7 +7,8 @@ dark Tech@NYU-style site. Where this section and the rest of the file disagree, 
 - **Look:** dark (blue-black page, off-white type), lowercase logo, Edmonds blue to teal to green gradient (`--brand-gradient`).
   The teal and green are our picks, not official college colors. Satoshi everywhere, loaded
   from Fontshare (`site.fontCss`), so no font file is needed. BDO Grotesk is the fallback.
-- **Home:** hero (`app/_home/Hero.tsx`, `HeroArt.tsx`), programs in tabs (`ProgramTabs.tsx`),
+- **Home:** hero (`app/_home/Hero.tsx`) with the ferry drawing (`components/illustrations/IsoFerry.tsx`: a
+  made-up boat carrying club projects; no abstract "tech" art, gradients or circuit lines there), programs in tabs (`ProgramTabs.tsx`),
   Buildathon band, Join Us with sessions and a week calendar (`WeekCalendar.tsx`), newsletter.
 - **Pages:** Team (leadership chart), Sponsors, Blog, program pages, Buildathon.
 - **Removed here:** laptop hero, community, photo columns, FAQ, connect box, `/styleguide/`,

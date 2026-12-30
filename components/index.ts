@@ -21,6 +21,7 @@ export { Timeline, type TimelineItem } from "./Timeline";
 export {
   IsoBuildCohort,
   IsoBuildathon,
+  IsoFerry,
   IsoJoin,
   IsoMentorship,
   IsoNotFound,
