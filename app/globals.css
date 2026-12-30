@@ -9,7 +9,7 @@
      default color palette and font-size scale are switched OFF on purpose.
    - Type: Satoshi (font-sans). Geist Mono (font-mono) for code-like details
      and small labels only.
-   - Buttons are pills, cards are 14px. The gradient (--brand-gradient) is for the
+   - Buttons have 10px corners (no pills), cards are 14px. The gradient (--brand-gradient) is for the
      active tab, the Buildathon wordmark and the footer rule.
    ========================================================================== */
 

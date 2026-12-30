@@ -33,9 +33,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 rounded-full px-4 text-sm",
-  md: "h-11 rounded-full px-5 text-body-sm",
-  lg: "h-13 rounded-full px-8 text-lg",
+  sm: "h-9 rounded-control px-4 text-sm",
+  md: "h-11 rounded-control px-5 text-body-sm",
+  lg: "h-13 rounded-control px-8 text-lg",
 };
 
 /**

@@ -30,7 +30,7 @@ export function WeekCalendar() {
         .sort((a, b) => a.at.getTime() - b.at.getTime())
     : [];
 
-  const arrow = "flex size-11 cursor-pointer items-center justify-center rounded-full text-fg transition-colors duration-150 hover:bg-border";
+  const arrow = "flex size-11 cursor-pointer items-center justify-center rounded-control text-fg transition-colors duration-150 hover:bg-border";
 
   return (
     <section aria-label={copy.label} className="rounded-card border border-border-strong bg-bg-plain p-3 sm:p-4">
@@ -38,7 +38,7 @@ export function WeekCalendar() {
         <button
           type="button"
           onClick={() => setOffset(0)}
-          className="h-11 cursor-pointer rounded-full border border-border-hover px-5 text-sm font-semibold text-fg transition-colors duration-150 hover:bg-border"
+          className="h-11 cursor-pointer rounded-control border border-border-hover px-5 text-sm font-semibold text-fg transition-colors duration-150 hover:bg-border"
         >
           {copy.today}
         </button>
@@ -60,7 +60,7 @@ export function WeekCalendar() {
               <span className="text-xs font-semibold text-fg-muted">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]}</span>
               <span
                 className={clsx(
-                  "flex size-9 items-center justify-center rounded-full text-lg font-medium sm:size-11 sm:text-lead",
+                  "flex size-9 items-center justify-center rounded-control text-lg font-medium sm:size-11 sm:text-lead",
                   d && today && sameDay(d, today) ? "bg-accent-brand text-fg-inverse" : "text-fg",
                 )}
               >
