@@ -47,12 +47,12 @@ export function LogoMark({ size = 24, title, className }: { size?: number; title
   );
 }
 
-/** Site logo: the power mark, then the club name. One accessible name ("Tech@EDC"). */
+/** Site logo: the power mark, then the club name in lowercase. One accessible name ("Tech@EDC"). */
 export function Logo({ size = 20, className }: LogoProps) {
   return (
     <span role="img" aria-label={site.name} className={clsx("inline-flex items-center gap-2.5 leading-none font-semibold text-fg", className)} style={{ fontSize: size }}>
       <LogoMark size={size * 1.7} className="text-accent-brand" />
-      <span aria-hidden="true">{site.name}</span>
+      <span aria-hidden="true">{site.name.toLowerCase()}</span>
     </span>
   );
 }
