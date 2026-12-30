@@ -21,6 +21,8 @@ export const site = {
     // Will be Luma's subscriber list. Empty string = stub mode (log + succeed).
     endpoint: "",
   },
+  /** Satoshi, all weights in one variable file, served by Fontshare. */
+  fontCss: "https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap",
   announcement: {
     // Outlined notice under the hero drawing. Set `text` to "" to hide it.
     text: "Applications for Winter quarter open soon",

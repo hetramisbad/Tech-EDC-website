@@ -15,7 +15,7 @@ export function Hero() {
             aria-hidden
             className="absolute top-0 left-[34%] rounded-sm border border-border bg-bg px-3 py-1.5 font-mono text-xs leading-snug whitespace-nowrap text-fg-subtle after:absolute after:-bottom-[5px] after:left-1/2 after:size-2 after:rotate-45 after:border-r after:border-b after:border-border after:bg-bg"
           >
-            font-family: BDO Grotesk;
+            font-family: Satoshi;
             <br />
             font-weight: 700;
           </p>

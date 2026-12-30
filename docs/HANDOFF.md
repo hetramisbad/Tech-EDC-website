@@ -5,8 +5,8 @@ photo carousels (no photos yet); copy, artwork, logo and code are our own. `main
 dark Tech@NYU-style site. Where this section and the rest of the file disagree, this section wins.
 
 - **Look:** white, near-black type, Edmonds blue to teal to green gradient (`--brand-gradient`).
-  The teal and green are our picks, not official college colors. BDO Grotesk everywhere; the
-  Satoshi file is not needed on this branch.
+  The teal and green are our picks, not official college colors. Satoshi everywhere, loaded
+  from Fontshare (`site.fontCss`), so no font file is needed. BDO Grotesk is the fallback.
 - **Home:** hero (`app/_home/Hero.tsx`, `HeroArt.tsx`), programs in tabs (`ProgramTabs.tsx`),
   Buildathon band, Join Us with sessions and a week calendar (`WeekCalendar.tsx`), newsletter.
 - **Pages:** Team (leadership chart), Sponsors, Blog, program pages, Buildathon.

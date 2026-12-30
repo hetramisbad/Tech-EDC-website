@@ -7,7 +7,7 @@
 
    - Use the Tailwind utilities generated from the @theme blocks below. Tailwind's
      default color palette and font-size scale are switched OFF on purpose.
-   - Type: BDO Grotesk (font-sans). Geist Mono (font-mono) for code-like details
+   - Type: Satoshi (font-sans). Geist Mono (font-mono) for code-like details
      and small labels only.
    - Buttons are pills, cards are 14px. The gradient (--brand-gradient) is for the
      hero drawing, the active tab, the Buildathon wordmark and the footer rule.
@@ -25,19 +25,9 @@
   font-display: swap;
 }
 
-/* Wordmark font: Satoshi Medium (Indian Type Foundry, fontshare.com, ITF Free Font
-   License: free for commercial use, self-hosting on our own site allowed). The file
-   is NOT committed: the repo is public and the license forbids redistributing the
-   font through public repositories. Copy Satoshi-Medium.woff2 from the Fontshare
-   download (Fonts/WEB/fonts/) into public/fonts/ before building; without it the
-   wordmark falls back to BDO Grotesk (see --font-wordmark). */
-@font-face {
-  font-family: "Satoshi";
-  src: local("Satoshi Medium"), local("Satoshi-Medium"), url("/fonts/Satoshi-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
+/* Satoshi (Indian Type Foundry) is the site font. It loads from Fontshare, its
+   publisher (link in app/layout.tsx, URL in content/site.ts): the license does not
+   allow the file in a public repo. BDO Grotesk above is the fallback. */
 
 /* ---------------------------------------------------------------------------
    1. Raw tokens (CSS variables). Components read these directly when a
@@ -159,29 +149,27 @@
   --breakpoint-2xl: 1440px;
 
   --font-sans:
-    "BDO Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    "Satoshi", "BDO Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
-  /* Wordmark (top-left tech@edc): Satoshi Medium, falling back to BDO Grotesk. */
-  --font-wordmark: "Satoshi", var(--font-sans);
   --font-mono:
     "Geist Mono Variable", ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* Type scale, tuned for BDO Grotesk: bold, tight display sizes like
+  /* Type scale, tuned for Satoshi: bold, tight display sizes like
      Tech@NYU's ("Build what's next." ~72px, section titles ~48px). */
   --text-display: clamp(2.75rem, 1.95rem + 3.6vw, 4.5rem); /* 44 -> 72 */
   --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+  --text-display--letter-spacing: -0.02em;
   --text-display--font-weight: 700;
 
   --text-h1: clamp(2.375rem, 1.85rem + 2.3vw, 3.5rem); /* 38 -> 56 */
   --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 700;
 
   --text-h2: clamp(2rem, 1.6rem + 1.7vw, 3rem); /* 32 -> 48 */
   --text-h2--line-height: 1.06;
-  --text-h2--letter-spacing: -0.028em;
+  --text-h2--letter-spacing: -0.015em;
   --text-h2--font-weight: 700;
 
   --text-h3: 1.25rem; /* 20 */
@@ -287,6 +275,7 @@
     flex-direction: column;
     background-color: var(--bg);
     font-size: var(--text-base);
+    font-weight: 500;
     line-height: var(--text-base--line-height);
     letter-spacing: var(--text-base--letter-spacing);
   }

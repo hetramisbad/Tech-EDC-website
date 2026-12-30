@@ -44,8 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: focusScrollScript }} />
-        {/* BDO Grotesk (variable, SIL OFL) is self-hosted; @font-face lives in globals.css. */}
-        <link rel="preload" href="/fonts/BDOGrotesk-VF.woff2" as="font" type="font/woff2" crossOrigin="" />
+        {/* Satoshi from its publisher; BDO Grotesk (self-hosted) is the fallback. */}
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href={site.fontCss} />
       </head>
       <body>
         <a href="#content" className="skip-link">
