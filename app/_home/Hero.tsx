@@ -21,8 +21,8 @@ export function Hero() {
           </p>
           <span aria-hidden className="absolute top-20 -left-[100vw] h-px w-[200vw] bg-border" />
           <span aria-hidden className="absolute bottom-0 -left-[100vw] h-px w-[200vw] bg-border" />
-          <span aria-hidden className="absolute top-0 -bottom-4 left-0 w-px bg-border sm:-bottom-52" />
-          <span aria-hidden className="absolute top-0 -bottom-4 right-0 w-px bg-border sm:-bottom-24" />
+          <span aria-hidden className="absolute top-0 -bottom-4 left-0 w-px bg-border" />
+          <span aria-hidden className="absolute top-0 -bottom-4 right-0 w-px bg-border" />
           <h1 id="hero-title" className="relative text-display text-fg">
             {site.name}
           </h1>
