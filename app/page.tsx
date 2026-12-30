@@ -104,7 +104,7 @@ export default function Home() {
           <p className="mt-1 text-lg text-fg-muted italic">{meetings.when}</p>
           <ul className="mt-5 overflow-hidden rounded-card border border-border">
             {meetings.rows.map((r) => (
-              <li key={r.name} className="border-t border-border px-5 py-4 first:border-t-0 even:bg-bg-plain">
+              <li key={r.name} className="border-t border-border px-5 py-4 transition-colors duration-150 first:border-t-0 hover:bg-bg-plain">
                 <p className="text-lg font-semibold text-fg">{r.name}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-base text-fg-muted">
                   <Icon name="pin" />
