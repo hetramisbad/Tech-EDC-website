@@ -120,24 +120,6 @@ function Laptop({ x, y, fx }: { x: number; y: number; fx: Fx }) {
   );
 }
 
-/** Small treaded robot, on lookout. */
-function Robot({ x, y, fx }: { x: number; y: number; fx: Fx }) {
-  const z = TOP;
-  return (
-    <g>
-      <Box at={[x, y, z]} size={[34, 7, 9]} rightFx={fx.hatch} />
-      <Box at={[x + 3, y + 7, z + 3]} size={[28, 20, 12]} rightFx={fx.hatch} />
-      <Box at={[x, y + 27, z]} size={[34, 7, 9]} leftFx={fx.dither} rightFx={fx.hatch} />
-      <Box at={[x + 8, y + 9, z + 15]} size={[18, 16, 15]} top={tone.light} />
-      {[0, 1].map((i) => (
-        <Face key={i} p={[[x + 26, y + 11 + i * 7, z + 20], [x + 26, y + 15.5 + i * 7, z + 20], [x + 26, y + 15.5 + i * 7, z + 25], [x + 26, y + 11 + i * 7, z + 25]]} fill="currentColor" stroke={false} />
-      ))}
-      <path d={path([["M", [x + 15, y + 17, z + 30]], ["L", [x + 15, y + 17, z + 42]]])} {...line} />
-      <Box at={[x + 13, y + 15, z + 42]} size={[4, 4, 4]} top={tone.light} />
-    </g>
-  );
-}
-
 /** Small wave marks on the water, in screen units. [x, y, crests] */
 const waves: [number, number, number][] = [
   [-158, 118, 2], [-128, 206, 3], [-40, 262, 2], [-150, 292, 2], [66, 300, 3], [-140, -70, 2],
@@ -205,11 +187,10 @@ export function IsoFerry({ className, title }: IllustrationProps) {
         {/* Sun deck, back to front */}
         <Wheelhouse x={58} fx={fx} />
         <MugStack x={124} y={36} fx={fx} />
-        <Laptop x={164} y={18} fx={fx} />
+        <Laptop x={204} y={12} fx={fx} />
         <Key x={112} y={62} legend="E" fx={fx} />
-        <Key x={262} y={14} legend="D" light fx={fx} />
-        <Robot x={196} y={68} fx={fx} />
-        <Key x={256} y={60} legend="C" fx={fx} />
+        <Key x={184} y={62} legend="D" light fx={fx} />
+        <Key x={256} y={62} legend="C" fx={fx} />
         <Wheelhouse x={L - 100} fx={fx} />
       </g>
     </IsoSvg>
