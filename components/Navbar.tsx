@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import clsx from "clsx";
 import { navItems, site } from "@/content/site";
 import { Icon, type IconName } from "./Icon";
 import { Logo } from "./Logo";
@@ -11,25 +9,12 @@ import { SmartLink } from "./SmartLink";
 
 const icons: Record<string, IconName> = { Team: "team", Sponsors: "sponsor", Blog: "blog" };
 
-/** Sticky translucent bar: logo left, a few links right. Short enough to need no menu on phones. */
+/** Sticky frosted bar with no edge line, so the page melts into it on scroll: logo left, a few links right. Short enough to need no menu on phones. */
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 4);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
   return (
-    <header
-      className={clsx(
-        "fade-down sticky top-0 z-50 border-b bg-overlay backdrop-blur-md transition-colors duration-200",
-        scrolled ? "border-border" : "border-transparent",
-      )}
-    >
+    <header className="fade-down sticky top-0 z-50 bg-overlay backdrop-blur-[40px]">
       <nav aria-label="Main" className="container-page flex h-[var(--nav-height)] items-center justify-between gap-3">
         <Link href="/" aria-label={`${site.name} home`} className="-m-1 rounded-control p-1">
           <Logo />

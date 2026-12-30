@@ -42,7 +42,7 @@
   --surface: #12181c;
   --surface-raised: #192126;
   --surface-hover: #1d262c;
-  --overlay: rgb(11 15 18 / 0.82); /* translucent navbar fill */
+  --overlay: rgb(11 15 18 / 0.55); /* translucent navbar fill */
 
   /* Color: lines */
   --border: #26313a;
