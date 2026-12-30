@@ -43,7 +43,7 @@ export const programs: Program[] = [
     requirements: [
       "Enrolled at Edmonds College",
       "About 4 to 6 hours a week for the quarter",
-      "Attend the weekly team session and the final showcase",
+      "Attend the biweekly team sessions and the final showcase",
     ],
     deliverables: [
       "A short project plan by week 2",
@@ -53,7 +53,7 @@ export const programs: Program[] = [
     timeline: [
       { when: "Week 0", title: "Applications and matching", body: "Apply, then get matched into a team by interest and experience." },
       { when: "Week 1", title: "Kickoff", body: "Meet your team and mentor, pick a project, and set scope." },
-      { when: "Weeks 2–4", title: "Build", body: "Weekly sessions, mentor check-ins, and steady progress." },
+      { when: "Weeks 2–4", title: "Build", body: "Biweekly sessions, mentor check-ins, and steady progress." },
       { when: "Week 5", title: "Mid-quarter review", body: "Demo what works, get feedback, and adjust scope." },
       { when: "Weeks 6–9", title: "Finish", body: "Polish the project and prepare your demo." },
       { when: "Week 10", title: "Showcase", body: "Present to the club and guests, then celebrate." },

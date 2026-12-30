@@ -1,8 +1,8 @@
-// "Join Us!" on the home page: weekly sessions and the calendar.
+// "Join Us!" on the home page: biweekly sessions and the calendar.
 // PLACEHOLDERS: days, times and rooms are TBA until officers confirm them.
 
 export const meetings = {
-  title: "Weekly sessions",
+  title: "Biweekly sessions",
   when: "Day and time TBA",
   rows: [
     // `href` is optional, e.g. a campus map link.
