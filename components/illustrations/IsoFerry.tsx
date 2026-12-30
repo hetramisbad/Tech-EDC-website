@@ -188,9 +188,9 @@ export function IsoFerry({ className, title }: IllustrationProps) {
         <Wheelhouse x={58} fx={fx} />
         <MugStack x={124} y={36} fx={fx} />
         <Laptop x={204} y={12} fx={fx} />
-        <Key x={112} y={62} legend="E" fx={fx} />
+        <Key x={137} y={62} legend="E" fx={fx} />
         <Key x={184} y={62} legend="D" light fx={fx} />
-        <Key x={256} y={62} legend="C" fx={fx} />
+        <Key x={231} y={62} legend="C" fx={fx} />
         <Wheelhouse x={L - 100} fx={fx} />
       </g>
     </IsoSvg>
