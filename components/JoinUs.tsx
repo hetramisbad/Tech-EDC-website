@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { Container } from "./Container";
 import { NewsletterForm } from "./NewsletterForm";
-import { IsoJoin } from "./illustrations/IsoJoin";
+import { IsoMailbox } from "./illustrations/IsoMailbox";
 
 export type JoinUsProps = {
   title?: ReactNode;
   intro?: ReactNode;
   /** Short line above the contact email. */
   contactPrompt?: ReactNode;
-  /** Art on the right from 1080px. Default <IsoJoin/>; pass `false` to hide. */
+  /** Art on the right from 1080px. Default <IsoMailbox/>; pass `false` to hide. */
   illustration?: ReactNode | false;
 };
 
@@ -24,7 +24,7 @@ export function JoinUs({
   contactPrompt = "Questions, ideas, or want to help run something?",
   illustration,
 }: JoinUsProps) {
-  const art = illustration === undefined ? <IsoJoin /> : illustration;
+  const art = illustration === undefined ? <IsoMailbox /> : illustration;
   return (
     <section id="newsletter" aria-labelledby="newsletter-title" className="section-space">
       <Container>

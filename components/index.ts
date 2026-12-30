@@ -22,7 +22,7 @@ export {
   IsoBuildCohort,
   IsoBuildathon,
   IsoFerry,
-  IsoJoin,
+  IsoMailbox,
   IsoMentorship,
   IsoNotFound,
   type IllustrationProps,

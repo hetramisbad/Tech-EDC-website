@@ -5,7 +5,7 @@
 export { IsoBuildCohort } from "./IsoBuildCohort";
 export { IsoMentorship } from "./IsoMentorship";
 export { IsoBuildathon } from "./IsoBuildathon";
-export { IsoJoin } from "./IsoJoin";
+export { IsoMailbox } from "./IsoMailbox";
 export { IsoNotFound } from "./IsoNotFound";
 export { IsoFerry } from "./IsoFerry";
 export type { IllustrationProps } from "./iso";

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * Scroll-driven "falls into place" for the illustrations that show a piece hovering
- * over its spot with dashed guides (Build Cohort module, Join Us envelope).
+ * over its spot with dashed guides (Build Cohort module).
  *
  * Progress p runs 0 -> 1 while the drawing scrolls up into view: 0 when its center
  * is at the bottom edge of the viewport, 1 once its center reaches ~55% of the
