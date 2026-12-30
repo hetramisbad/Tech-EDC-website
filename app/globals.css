@@ -465,6 +465,23 @@
   transform: rotate(45deg);
 }
 
+/* Hero buttons grow a little on hover and settle when pressed. */
+.button-pop {
+  transition:
+    scale 150ms ease,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button-pop:hover {
+    scale: 1.05;
+  }
+  .button-pop:hover:active {
+    scale: 1.02;
+  }
+}
+
 /* Hero ferry: a slow bob, and steam off the mug. */
 @keyframes ferry-bob {
   to {

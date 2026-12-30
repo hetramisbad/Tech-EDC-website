@@ -30,10 +30,10 @@ export function Hero() {
         <p className="fade-down relative mt-6 w-fit bg-bg pr-3 text-2xl font-bold text-fg [--fade-delay:100ms] sm:text-lead-lg">{copy.subhead}</p>
         <p className="fade-down relative mt-3 max-w-prose bg-bg text-lg text-fg-muted [--fade-delay:200ms] sm:text-lead">{copy.body}</p>
         <div className="fade-down relative mt-9 flex flex-col gap-3 [--fade-delay:300ms] sm:flex-row sm:gap-5">
-          <Button href="/#newsletter" size="lg">
+          <Button href="/#newsletter" size="lg" className="button-pop">
             {copy.primaryCta}
           </Button>
-          <Button href={`mailto:${site.email}`} size="lg" variant="secondary">
+          <Button href={`mailto:${site.email}`} size="lg" variant="secondary" className="button-pop">
             {copy.secondaryCta}
           </Button>
         </div>
