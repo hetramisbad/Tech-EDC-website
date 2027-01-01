@@ -7,6 +7,13 @@ export const homeCopy = {
     body: "We're the technology club at Edmonds College. Students from every major team up here to learn by building: apps, hardware, games, and whatever else you've been meaning to try.",
     primaryCta: "Join our mailing list",
     secondaryCta: "Reach out",
+    art: {
+      src: "/brand/ship-sketch.webp",
+      width: 842,
+      height: 566,
+      alt: "Hand-drawn sketch of a passenger ship",
+      credit: "Sketch by Son Nguyen",
+    },
   },
   programs: {
     // Rendered as: From [idea] to <Demo/>

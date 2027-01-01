@@ -1,8 +1,8 @@
-import { Button, Container, IsoFerry, SmartLink } from "@/components";
+import { Button, Container, SmartLink } from "@/components";
 import { site } from "@/content/site";
 import { homeCopy } from "@/content/home";
 
-/** Name with drawn type guides, one line, a short paragraph, two buttons, and the ferry (beside the text from 1080px, below it on smaller screens). */
+/** Name with drawn type guides, one line, a short paragraph, two buttons, and the ship sketch (beside the text from 1080px, below it on smaller screens). */
 export function Hero() {
   const copy = homeCopy.hero;
   return (
@@ -38,9 +38,11 @@ export function Hero() {
           </Button>
         </div>
         </div>
-        <div aria-hidden className="fade-down relative mx-auto w-full max-w-2xl text-fg-secondary [--fade-delay:200ms] lg:max-w-none lg:pt-10">
-          <IsoFerry className="w-full" />
-        </div>
+        <figure className="fade-down relative mx-auto w-full max-w-2xl [--fade-delay:200ms] lg:max-w-none lg:pt-10">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
+          <img src={copy.art.src} alt={copy.art.alt} width={copy.art.width} height={copy.art.height} fetchPriority="high" className="bob h-auto w-full" />
+          <figcaption className="mt-4 text-right text-sm text-fg-subtle">{copy.art.credit}</figcaption>
+        </figure>
       </Container>
       {site.announcement.text && (
         <Container className="mt-8">

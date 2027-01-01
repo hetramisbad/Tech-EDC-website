@@ -475,26 +475,14 @@
   }
 }
 
-/* Hero ferry: a slow bob, and steam off the mug. */
-@keyframes ferry-bob {
+/* Hero ship: a slow bob. */
+@keyframes bob {
   to {
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
 }
-.ferry {
-  animation: ferry-bob 3.2s ease-in-out infinite alternate;
-}
-@keyframes steam-rise {
-  from {
-    opacity: 0.35;
-    transform: translateY(3px);
-  }
-  to {
-    transform: translateY(-3px);
-  }
-}
-.steam {
-  animation: steam-rise 2.6s ease-in-out infinite alternate;
+.bob {
+  animation: bob 3.2s ease-in-out infinite alternate;
 }
 
 /* Small tool tiles around the programs heading. */
@@ -660,8 +648,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .ferry,
-  .steam,
+  .bob,
   .tile-float,
   .fade-down {
     animation: none !important;
