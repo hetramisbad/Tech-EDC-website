@@ -475,11 +475,25 @@
   }
 }
 
-/* Hero ship: a slow bob. */
+/* Hero ship: a slow bob, with the water sliding along behind and in front of it. */
 @keyframes bob {
   to {
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
+}
+@keyframes water-drift {
+  from {
+    transform: translate(-7px, -3px);
+  }
+  to {
+    transform: translate(7px, 3px);
+  }
+}
+.water-back {
+  animation: water-drift 7s ease-in-out infinite alternate;
+}
+.water-front {
+  animation: water-drift 5s ease-in-out infinite alternate-reverse;
 }
 .bob {
   animation: bob 3.2s ease-in-out infinite alternate;
@@ -649,6 +663,8 @@
     scroll-behavior: auto !important;
   }
   .bob,
+  .water-back,
+  .water-front,
   .tile-float,
   .fade-down {
     animation: none !important;

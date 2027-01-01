@@ -11,8 +11,10 @@ export const homeCopy = {
       src: "/brand/ship-sketch.webp",
       width: 842,
       height: 566,
-      alt: "Hand-drawn sketch of a passenger ship",
-      credit: "Sketch by Son Nguyen",
+      waterBack: "/brand/water-back.webp",
+      waterFront: "/brand/water-front.webp",
+      alt: "Hand-drawn sketch of a passenger ship at sea",
+      credit: "Ship sketch by Son Nguyen",
     },
   },
   programs: {

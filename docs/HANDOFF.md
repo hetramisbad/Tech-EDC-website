@@ -9,7 +9,8 @@ dark Tech@NYU-style site. Where this section and the rest of the file disagree, 
   from Fontshare (`site.fontCss`), so no font file is needed. BDO Grotesk is the fallback.
 - **Home:** hero (`app/_home/Hero.tsx`) with a pencil sketch of a ship by Son Nguyen
   (`public/brand/ship-sketch.webp`: inverted to chalk, paper removed, hull filled with the page
-  color; credited under it), programs in tabs (`ProgramTabs.tsx`),
+  color; credited under it). The chalk water (`water-back.webp`, `water-front.webp`) is generated, not
+  part of his drawing, programs in tabs (`ProgramTabs.tsx`),
   Buildathon band, Join Us with sessions and a week calendar (`WeekCalendar.tsx`), newsletter.
 - **Pages:** Team (leadership chart), Sponsors, Blog, program pages, Buildathon.
 - **Removed here:** laptop hero, community, photo columns, FAQ, connect box, `/styleguide/`,

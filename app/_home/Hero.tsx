@@ -19,8 +19,8 @@ export function Hero() {
             <br />
             font-weight: 700;
           </p>
-          <span aria-hidden className="absolute top-20 -left-[100vw] h-px w-[200vw] bg-border" />
-          <span aria-hidden className="absolute bottom-0 -left-[100vw] h-px w-[200vw] bg-border" />
+          <span aria-hidden className="absolute top-20 -left-[100vw] -right-36 h-px bg-[linear-gradient(to_right,var(--border)_calc(100%-11rem),transparent)]" />
+          <span aria-hidden className="absolute bottom-0 -left-[100vw] -right-36 h-px bg-[linear-gradient(to_right,var(--border)_calc(100%-11rem),transparent)]" />
           <span aria-hidden className="absolute top-0 -bottom-4 left-0 w-px bg-border" />
           <span aria-hidden className="absolute top-0 -bottom-4 right-0 w-px bg-border" />
           <h1 id="hero-title" className="relative text-display text-fg">
@@ -39,9 +39,22 @@ export function Hero() {
         </div>
         </div>
         <figure className="fade-down relative mx-auto w-full max-w-2xl [--fade-delay:200ms] lg:max-w-none lg:pt-10">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
-          <img src={copy.art.src} alt={copy.art.alt} width={copy.art.width} height={copy.art.height} fetchPriority="high" className="bob h-auto w-full" />
-          <figcaption className="mt-4 text-right text-sm text-fg-subtle">{copy.art.credit}</figcaption>
+          {/* The ship sits between two water layers; all three share a 990 x 690 canvas. */}
+          <div className="relative aspect-[990/690]">
+            {/* eslint-disable @next/next/no-img-element -- static export, images are unoptimized anyway */}
+            <img src={copy.art.waterBack} alt="" className="water-back absolute inset-0 size-full" />
+            <img
+              src={copy.art.src}
+              alt={copy.art.alt}
+              width={copy.art.width}
+              height={copy.art.height}
+              fetchPriority="high"
+              className="bob absolute top-0 left-[7.475%] h-auto w-[85.05%]"
+            />
+            <img src={copy.art.waterFront} alt="" className="water-front absolute inset-0 size-full" />
+            {/* eslint-enable @next/next/no-img-element */}
+          </div>
+          <figcaption className="mt-2 text-right text-sm text-fg-subtle">{copy.art.credit}</figcaption>
         </figure>
       </Container>
       {site.announcement.text && (
